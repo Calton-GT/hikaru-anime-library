@@ -48,11 +48,13 @@ npm run test:postgres --workspace backend
 3. В Vercel задать `DATABASE_URL`, `NODE_ENV=production`, `APP_ORIGIN=https://РЕАЛЬНЫЙ-ДОМЕН`. `APP_ORIGIN` без завершающего `/`, только доверенные origin через запятую.
 4. Из корня проекта выполнить `npx vercel@69.6.0`, выбрать личный/учебный scope и проект. Не задавать frontend как root: API и backend должны попасть в тот же проект.
 5. Проверить `/api/health`, регистрацию, приватность между двумя тестовыми аккаунтами, прямое открытие `/anime/:id` и 404. После получения постоянного домена обновить `APP_ORIGIN` и повторно опубликовать `--prod`.
-6. Обновить фактический URL в курсовой и README при смене проекта. Текущая публикация подтверждена, но удалённый GitHub Actions ещё не запускался.
+6. Обновить фактический URL в курсовой и README при смене проекта. Текущая публикация подтверждена; отдельно подтверждён удалённый CI verify. Автоматический deploy пока отключён.
 
 ## GitHub Actions
 
-Создать репозиторий, убедиться, что `.env` и БД не отслеживаются. Настроить secrets `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`; production DATABASE_URL хранить в Vercel, не в YAML. Workflow при push в main запускает lint, Node/SQLite tests, PostgreSQL integration, сборку, Playwright, затем Vercel CLI. Успешный запуск нужно подтвердить реальным журналом Actions — сейчас его нет.
+Приватный репозиторий создан: https://github.com/Calton-GT/hikaru-anime-library . Удалённый verify успешно выполнен: https://github.com/Calton-GT/hikaru-anime-library/actions/runs/50658737147 . Подробности — CI.md.
+
+Для автоматического deploy настроить secrets `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` и переменную `VERCEL_DEPLOY_ENABLED=true`. Production DATABASE_URL хранить в Vercel, не в YAML. До настройки секретов deploy пропускается. CLI с OAuth-входом вернул `classic_token_required`; существующая локальная авторизация не копируется в GitHub.
 
 ## Измерения
 

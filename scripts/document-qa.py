@@ -11,7 +11,7 @@ for a,b in zip(r.sections,d.sections):
 text='\n'.join(p.text for p in d.paragraphs)+'\n'+'\n'.join(c.text for t in d.tables for row in t.rows for c in row.cells)
 for word in ['Казаков','Казань','холдем','Фишка','MaxWoden','six participants','КНИТУ','831-73']:
  assert word.lower()not in text.lower(),word
-assert '[ССЫЛКА НА FIGMA]'in text and 'https://hikaru-anime-library.vercel.app'in text
+assert 'https://hikaru-anime-library.vercel.app'in text
 assert len(d.tables)==13
 with zipfile.ZipFile(out)as z:
  x=etree.fromstring(z.read('word/document.xml'));ns={'w':'http://schemas.openxmlformats.org/wordprocessingml/2006/main'}
@@ -19,7 +19,9 @@ with zipfile.ZipFile(out)as z:
  assert len([f for f in fields if 'PAGEREF'in f])==len(bookmarks)
  rel=etree.fromstring(z.read('word/_rels/document.xml.rels'))
  links=[e.get('Target')for e in rel if e.get('Type','').endswith('/hyperlink')]
- assert len(links)==14
-result={'sections':len(d.sections),'tables':len(d.tables),'bookmark_count':len(bookmarks),'bibliography_links':len(links),'reference_sha256':hashlib.sha256(ref.read_bytes()).hexdigest(),'page_count':len(PdfReader('docs/evidence/coursework.pdf').pages),'geometry_matches_reference':True,'peer_content_scan':'passed','limitations':'Figma, remote CI and real UX are explicitly incomplete; public deployment and production measurements verified'}
+ assert len(links)==16
+ assert any('figma.com/proto/xZ6APW9eci1trjoUj86Ak4/'in url for url in links)
+ assert any('actions/runs/50658737147'in url for url in links)
+result={'sections':len(d.sections),'tables':len(d.tables),'bookmark_count':len(bookmarks),'hyperlink_count':len(links),'reference_sha256':hashlib.sha256(ref.read_bytes()).hexdigest(),'page_count':len(PdfReader('docs/evidence/coursework.pdf').pages),'geometry_matches_reference':True,'peer_content_scan':'passed','limitations':'Real UX, final Figma cloud sync and automated CD remain open; Figma Present, public deployment, production measurements and remote CI verify are confirmed'}
 Path('docs/evidence/document-qa.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf8');print(result)
 

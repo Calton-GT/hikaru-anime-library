@@ -1,0 +1,14 @@
+{
+  "stage": "baseline",
+  "measuredAt": "2026-12-20T14:31:23.527Z",
+  "url": "http://127.0.0.1:5173/",
+  "mode": "local production preview, desktop, simulated throttling, single run",
+  "totalJsBytes": 291526,
+  "totalCssBytes": 11360,
+  "totalGzipJsBytes": 90550,
+  "FCP_ms": 810,
+  "LCP_ms": 810,
+  "performance": 0.99,
+  "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.0.0 Safari/537.36",
+  "initialJsBytes": 291526
+}

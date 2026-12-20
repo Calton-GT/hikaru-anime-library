@@ -3,7 +3,7 @@
 | Требование | Статус | Проверяемый материал |
 |---|---|---|
 | Цели, аудитория, 10 User Stories | Выполнено локально | Курсовая, раздел 1.1 |
-| Интерактивная Figma | **Не завершено** | Разрешено дополнить существующий файл; локальный плагин подготовлен, ожидает подтверждения запуска |
+| Интерактивная Figma | Создано; Present проверен, облачная синхронизация требует проверки | 24 нативных фрейма; FIGMA.md, Hikaru-prototype.fig |
 | React + Vite, переиспользуемые компоненты | Выполнено | frontend/src |
 | pages/components/hooks/utils/services/context | Выполнено | frontend/src |
 | react-router-dom, 6+ страниц, динамические пути, 404 | Выполнено и проверено | App.tsx, браузерные тесты |
@@ -17,7 +17,8 @@
 | REST API Express | Выполнено | backend/src/app.js |
 | PostgreSQL + SQLite | Выполнено и проверено | schema.sql, db.js, PostgreSQL integration |
 | Dockerfile фронта/бэка + Compose | Собрано и запущено локально | docker-compose.yml, Dockerfiles |
-| CI линтеры/тесты/сборка/деплой main | Конфигурация готова; удалённый запуск не подтверждён | .github/workflows/ci.yml |
+| CI линтеры/тесты/сборка | **Удалённый verify успешен** | Actions run 50658737147, CI.md, журналы |
+| Автоматический деплой main | **Не выполнен** | Нужен отдельный токен Vercel; deploy skipped |
 | Vercel реальный деплой | **Выполнено и проверено** | https://hikaru-anime-library.vercel.app; Neon PostgreSQL, HTTP 200, 7 Playwright passed |
 | UX: 5–10 реальных участников, Google Forms | **Не проведено** | UX-study.md, CSV-шаблоны |
 | SUS, время, ошибки, правки по данным | Методика готова; результатов нет | UX-study.md, ux-results-template.csv |

@@ -1,0 +1,26 @@
+verify	Figma plugin type and structure checks	﻿2026-12-20T17:40:51.5655079Z ##[group]Run npm run figma:build
+verify	Figma plugin type and structure checks	2026-12-20T17:40:51.5655594Z ^[[36;1mnpm run figma:build^[[0m
+verify	Figma plugin type and structure checks	2026-12-20T17:40:51.5656059Z ^[[36;1mnode scripts/check-figma-plugin.mjs^[[0m
+verify	Figma plugin type and structure checks	2026-12-20T17:40:51.5711045Z shell: /usr/bin/bash -e {0}
+verify	Figma plugin type and structure checks	2026-12-20T17:40:51.5711348Z ##[endgroup]
+verify	Figma plugin type and structure checks	2026-12-20T17:40:51.6865859Z 
+verify	Figma plugin type and structure checks	2026-12-20T17:40:51.6866536Z > hikaru-coursework@1.0.0 figma:build
+verify	Figma plugin type and structure checks	2026-12-20T17:40:51.6870813Z > npm exec --workspace frontend -- tsc --target es2020 --lib es2020 --module es2020 --moduleDetection legacy --types @figma/plugin-typings --skipLibCheck --ignoreConfig --outDir ../figma-plugin ../figma-plugin/code.ts
+verify	Figma plugin type and structure checks	2026-12-20T17:40:51.6872195Z 
+verify	Figma plugin type and structure checks	2026-12-20T17:40:52.1344559Z HIKARU_RESULT {"frames":{"404":"mock:796","components":"mock:6","home":"mock:72","catalog":"mock:140","search":"mock:210","detail":"mock:240","auth":"mock:306","status-menu":"mock:338","rated":"mock:367","saved":"mock:434","review":"mock:501","review-saved":"mock:526","library":"mock:593","collections":"mock:636","collection-create":"mock:665","collection-add":"mock:692","collection":"mock:716","reviews":"mock:745","profile":"mock:768","states":"mock:816","mobile-home":"mock:849","mobile-catalog":"mock:864","mobile-detail":"mock:883","mobile-library":"mock:903"},"links":208}
+verify	Figma plugin type and structure checks	2026-12-20T17:40:52.1407760Z node:fs:2430
+verify	Figma plugin type and structure checks	2026-12-20T17:40:52.1411864Z HIKARU_RESULT {"frames":{"404":"mock:796","components":"mock:6","home":"mock:72","catalog":"mock:140","search":"mock:210","detail":"mock:240","auth":"mock:306","status-menu":"mock:338","rated":"mock:367","saved":"mock:434","review":"mock:501","review-saved":"mock:526","library":"mock:593","collections":"mock:636","collection-create":"mock:665","collection-add":"mock:692","collection":"mock:716","reviews":"mock:745","profile":"mock:768","states":"mock:816","mobile-home":"mock:849","mobile-catalog":"mock:864","mobile-detail":"mock:883","mobile-library":"mock:903"},"links":208}
+verify	Figma plugin type and structure checks	2026-12-20T17:40:52.1415328Z     return binding.writeFileUtf8(
+verify	Figma plugin type and structure checks	2026-12-20T17:40:52.1416388Z                    ^
+verify	Figma plugin type and structure checks	2026-12-20T17:40:52.1416922Z 
+verify	Figma plugin type and structure checks	2026-12-20T17:40:52.1418110Z Error: ENOENT: no such file or directory, open 'docs/evidence/figma-plugin-dry-run.json'
+verify	Figma plugin type and structure checks	2026-12-20T17:40:52.1419285Z     at Object.writeFileSync (node:fs:2430:20)
+verify	Figma plugin type and structure checks	2026-12-20T17:40:52.1421013Z     at file:///home/runner/work/hikaru-anime-library/hikaru-anime-library/scripts/check-figma-plugin.mjs:49:4 {
+verify	Figma plugin type and structure checks	2026-12-20T17:40:52.1422200Z   errno: -2,
+verify	Figma plugin type and structure checks	2026-12-20T17:40:52.1423046Z   code: 'ENOENT',
+verify	Figma plugin type and structure checks	2026-12-20T17:40:52.1423676Z   syscall: 'open',
+verify	Figma plugin type and structure checks	2026-12-20T17:40:52.1424723Z   path: 'docs/evidence/figma-plugin-dry-run.json'
+verify	Figma plugin type and structure checks	2026-12-20T17:40:52.1425408Z }
+verify	Figma plugin type and structure checks	2026-12-20T17:40:52.1426099Z 
+verify	Figma plugin type and structure checks	2026-12-20T17:40:52.1426518Z Node.js v22.24.0
+verify	Figma plugin type and structure checks	2026-12-20T17:40:52.1464605Z ##[error]Process completed with exit code 1.

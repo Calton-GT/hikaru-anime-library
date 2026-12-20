@@ -1,0 +1,11 @@
+{
+  "sections": 2,
+  "tables": 13,
+  "bookmark_count": 27,
+  "hyperlink_count": 16,
+  "reference_sha256": "be48b879bef0e2d0c43174282fb020beeee68d965ff9f4cee826edd44d502947",
+  "page_count": 36,
+  "geometry_matches_reference": true,
+  "peer_content_scan": "passed",
+  "limitations": "Real UX, final Figma cloud sync and automated CD remain open; Figma Present, public deployment, production measurements and remote CI verify are confirmed"
+}

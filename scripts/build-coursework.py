@@ -260,6 +260,28 @@ while i < len(lines):
     elif line.startswith("@image "):
         path, title = line[7:].split(" | ", 1)
         picture(Path(path), title)
+    elif line.startswith("@link "):
+        label, url = line[6:].split(" | ", 1)
+        el = paragraph("", 59)
+        relationship = doc.part.relate_to(
+            url,
+            "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+            is_external=True,
+        )
+        hyperlink = OxmlElement("w:hyperlink")
+        hyperlink.set(qn("r:id"), relationship)
+        run = OxmlElement("w:r")
+        props = deepcopy(el.find(qn("w:r")).find(qn("w:rPr")))
+        underline = OxmlElement("w:u")
+        underline.set(qn("w:val"), "single")
+        props.append(underline)
+        run.append(props)
+        text = OxmlElement("w:t")
+        text.text = label
+        run.append(text)
+        hyperlink.append(run)
+        el.append(hyperlink)
+        append(el)
     elif line.startswith("|"):
         rows = []
         while i < len(lines) and lines[i].startswith("|"):

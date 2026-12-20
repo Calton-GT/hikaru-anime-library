@@ -1,0 +1,22 @@
+{
+  "checkedAt": "2026-12-20T17:46:23.121Z",
+  "kind": "local API mock / structural check only",
+  "frames": 24,
+  "transitions": 208,
+  "components": [
+    "Button / Primary",
+    "AnimeCard",
+    "Input / Input / Default",
+    "LibraryStatusSelect",
+    "ReviewForm",
+    "CollectionCard",
+    "Loader",
+    "RatingStars / 1–10",
+    "ErrorState",
+    "EmptyState"
+  ],
+  "existingMockNodeUnchanged": true,
+  "repeatedRunAddsNothing": true,
+  "figmaExecutionVerified": false,
+  "limitations": "Does not verify Figma rendering, real API behavior, Present or cloud sync."
+}

@@ -13,7 +13,7 @@ for r in allowed_roots:
 for name in ['README.md','package.json','package-lock.json','docker-compose.yml','vercel.json','.gitignore','.vercelignore']:
  files.append(root/name)
 for p in (root/'docs').iterdir():
- if p.suffix in {'.md','.csv','.docx'}and not p.name in {'artifact.md','coursework-content.md'}:files.append(p)
+ if p.suffix in {'.md','.csv','.docx','.fig'}and not p.name in {'artifact.md','coursework-content.md'}:files.append(p)
 for p in (root/'docs/evidence').iterdir():
  if p.is_file()and p.suffix in {'.json','.html','.txt','.png'}and not p.name in {'page-scan.txt'}:files.append(p)
 for p in (root/'docs/evidence/baseline-source').iterdir():

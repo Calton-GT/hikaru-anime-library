@@ -1,0 +1,12 @@
+{
+  "stage": "baseline",
+  "scenario": "Type abcde into catalog search without submitting; committed AnimeCard renders (not speculative renders)",
+  "before": {
+    "AnimeCard": 18
+  },
+  "after": {
+    "AnimeCard": 108
+  },
+  "additionalCardCommits": 90,
+  "at": "2026-12-20T14:30:49.746Z"
+}
