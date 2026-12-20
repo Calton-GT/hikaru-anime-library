@@ -1,0 +1,4 @@
+﻿stage,measuredAt_UTC,initial_JS_bytes,all_JS_bytes,all_JS_gzip_bytes,CSS_bytes,FCP_ms,LCP_ms,additional_AnimeCard_commits,conditions
+baseline,2026-12-20T14:31:23.527Z,291526,291526,90550,11360,810,810,90,"local production preview, desktop, simulated throttling, single run"
+optimized,2026-12-20T14:31:34.079Z,275202,296288,97863,11360,814,814,0,"local production preview, desktop, simulated throttling, single run"
+final,2026-12-20T15:02:35.231Z,276244,299377,99131,11873,751.22,751.22,0,"local production preview, desktop, simulated throttling, single run"

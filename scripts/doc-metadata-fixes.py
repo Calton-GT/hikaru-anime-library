@@ -1,0 +1,4 @@
+from pathlib import Path
+import json
+p=Path('docs/coursework-content.md');s=p.read_text(encoding='utf8').replace('299 038','299 377').replace('https://uxpajournal.org/wp-content/uploads/sites/7/pdf/JUS_Brooke_February_2013.pdf','https://iihm.imag.fr/coutrix/ens/M2-MoSIG-HiL/1stAssignment/UsabilityQuestionnaire/JUS_Brooke_February_2013.pdf');p.write_text(s,encoding='utf8')
+p=Path('docs/artifact.md');s=p.read_text(encoding='utf-8-sig');s+='\nVerified reference SHA-256: be48b879bef0e2d0c43174282fb020beeee68d965ff9f4cee826edd44d502947. Figure width adapted to 4.8 inches to keep figures with the corresponding discussion and avoid near-empty spill pages; all remain within the template text area. Appendix code listings use the source 12 pt text role. Bibliographic hyperlinks are native clickable links; dead peer URLs are not retained.\n';p.write_text(s,encoding='utf8')

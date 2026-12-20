@@ -1,0 +1,39 @@
+name: hikaru
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: hikaru
+      POSTGRES_USER: hikaru
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-local-only}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hikaru -d hikaru"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  backend:
+    build: ./backend
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      DATABASE_URL: postgresql://hikaru:${POSTGRES_PASSWORD:-change-me-local-only}@db:5432/hikaru
+      APP_ORIGIN: http://localhost:8080
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3002:3001"
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+volumes:
+  postgres_data:
+
+

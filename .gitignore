@@ -1,0 +1,24 @@
+# Не коммитить локальные данные и секреты
+node_modules/
+dist/
+.env
+*.db
+*.db-shm
+*.db-wal
+playwright-report/
+test-results/
+.vercel
+.env*
+!.env.example
+!**/.env.example
+
+.build/
+
+# Task-local originals, document renders and distributable archives are not source code.
+/*.docx
+/*.zip
+docs/final-render/
+docs/reference-render/
+docs/evidence/coursework.pdf
+docs/evidence/page-scan.txt
+docs/reference-*.json
