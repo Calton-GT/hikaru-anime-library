@@ -1,32 +1,24 @@
-# React + TypeScript + Vite
+# Клиент Hikaru
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React, TypeScript, Vite и React Router. Команды выполняются из корня репозитория:
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```powershell
+npm ci
+npm run dev:api
+# Во втором терминале:
+npm run dev:web
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Интерфейс: `http://localhost:5173`. Vite проксирует `/api` на Express (`127.0.0.1:3001`), поэтому для обычного локального запуска менять адрес API не нужно.
+
+## Код
+
+- `src/pages` — страницы и динамические маршруты.
+- `src/components` — карточки, формы, навигация и состояния списков.
+- `src/context/AuthContext.tsx` — текущий сеанс.
+- `src/services/api.ts` — типы и HTTP-запросы.
+- `src/hooks` — асинхронная загрузка и измерительный счётчик обновлений.
+- `src/styles.css` — оформление и адаптивная сетка.
+
+Проверки: `npm run lint`, `npm run build`; браузерные сценарии — `*.spec.cjs`.
+Полная инструкция, Docker и условия публикации находятся в корневом README и `docs/RUN-DEPLOY.md`.

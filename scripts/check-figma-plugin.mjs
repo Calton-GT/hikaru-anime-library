@@ -46,5 +46,6 @@ const firstNodes=nodes.length;
 await vm.runInNewContext(source,{figma,console,structuredClone});
 assert.equal(nodes.length,firstNodes,'Repeat should not add layers');
 const report={checkedAt:new Date().toISOString(),kind:'local API mock / structural check only',frames:24,transitions:result.links,components:nodes.filter(n=>n.type==='COMPONENT').map(n=>n.name),existingMockNodeUnchanged:true,repeatedRunAddsNothing:true,figmaExecutionVerified:false,limitations:'Does not verify Figma rendering, real API behavior, Present or cloud sync.'};
+fs.mkdirSync('docs/evidence',{recursive:true});
 fs.writeFileSync('docs/evidence/figma-plugin-dry-run.json',JSON.stringify(report,null,2));
 console.log(report);

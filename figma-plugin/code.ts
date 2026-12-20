@@ -101,6 +101,10 @@ function sourceScreen(node:SceneNode):FrameNode|undefined{
   return undefined;
 }
 async function finishPrototype(existing:SectionNode){
+  await Promise.all(Object.values(fonts).map(font=>figma.loadFontAsync(font)));
+  const master=existing.findOne(n=>n.type==='COMPONENT'&&n.name==='Button / Primary') as ComponentNode|null;
+  const label=master?.findOne(n=>n.type==='TEXT') as TextNode|null;
+  if(label){label.textAutoResize='WIDTH_AND_HEIGHT';label.textAlignHorizontal='CENTER';}
   const own=existing.children.filter(n=>n.type==='FRAME'&&n.getPluginData('hikaru-screen')) as FrameNode[];
   const map:Record<string,FrameNode>={};own.forEach(f=>{map[f.getPluginData('hikaru-screen')]=f;});
   if(!map.home||!map['mobile-home']||!map['404'])throw new Error('Incomplete Hikaru screen set');
@@ -135,7 +139,7 @@ async function main(){
   txt(foundation,'Spacing: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64',64,460,1250,16,C.muted);
   buttonMaster=figma.createComponent();foundation.appendChild(buttonMaster);buttonMaster.name='Button / Primary';buttonMaster.x=64;buttonMaster.y=530;buttonMaster.resize(220,48);buttonMaster.fills=[paint(C.accent)];buttonMaster.cornerRadius=10;
   buttonMaster.layoutMode='HORIZONTAL';buttonMaster.primaryAxisAlignItems='CENTER';buttonMaster.counterAxisAlignItems='CENTER';buttonMaster.paddingLeft=16;buttonMaster.paddingRight=16;buttonMaster.itemSpacing=8;
-  txt(buttonMaster,'Продолжить',0,0,180,14,C.paper,'medium');
+  const buttonLabel=txt(buttonMaster,'Продолжить',0,0,180,14,C.paper,'medium');buttonLabel.textAutoResize='WIDTH_AND_HEIGHT';buttonLabel.textAlignHorizontal='CENTER';
   animeMaster=figma.createComponent();foundation.appendChild(animeMaster);animeMaster.name='AnimeCard';animeMaster.x=64;animeMaster.y=610;animeMaster.resize(248,320);animeMaster.fills=[];
   const post=poster(animeMaster,0,0,248,224,colors[0],'Ф');post.name='Poster color';
   const title=txt(animeMaster,titles[0],0,240,248,16,C.ink,'bold');title.name='Anime title';

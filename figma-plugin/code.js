@@ -171,6 +171,13 @@ function sourceScreen(node) {
     return undefined;
 }
 async function finishPrototype(existing) {
+    await Promise.all(Object.values(fonts).map(font => figma.loadFontAsync(font)));
+    const master = existing.findOne(n => n.type === 'COMPONENT' && n.name === 'Button / Primary');
+    const label = master?.findOne(n => n.type === 'TEXT');
+    if (label) {
+        label.textAutoResize = 'WIDTH_AND_HEIGHT';
+        label.textAlignHorizontal = 'CENTER';
+    }
     const own = existing.children.filter(n => n.type === 'FRAME' && n.getPluginData('hikaru-screen'));
     const map = {};
     own.forEach(f => { map[f.getPluginData('hikaru-screen')] = f; });
@@ -230,7 +237,9 @@ async function main() {
     buttonMaster.paddingLeft = 16;
     buttonMaster.paddingRight = 16;
     buttonMaster.itemSpacing = 8;
-    txt(buttonMaster, 'Продолжить', 0, 0, 180, 14, C.paper, 'medium');
+    const buttonLabel = txt(buttonMaster, 'Продолжить', 0, 0, 180, 14, C.paper, 'medium');
+    buttonLabel.textAutoResize = 'WIDTH_AND_HEIGHT';
+    buttonLabel.textAlignHorizontal = 'CENTER';
     animeMaster = figma.createComponent();
     foundation.appendChild(animeMaster);
     animeMaster.name = 'AnimeCard';
