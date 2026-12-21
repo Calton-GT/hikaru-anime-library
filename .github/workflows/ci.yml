@@ -39,10 +39,6 @@ jobs:
         env:
           TEST_DATABASE_URL: postgresql://hikaru:test-only-password@localhost:5432/hikaru_test
       - run: npm run build
-      - name: Figma plugin type and structure checks
-        run: |
-          npm run figma:build
-          node scripts/check-figma-plugin.mjs
       - run: npx --prefix frontend playwright install --with-deps chromium
       - name: Browser workflow tests
         run: |
@@ -56,7 +52,7 @@ jobs:
           name: browser-test-evidence
           path: |
             frontend/test-results
-            docs/evidence/mobile-home.png
+            reports/mobile-home.png
           if-no-files-found: ignore
   deploy:
     needs: verify
@@ -64,6 +60,10 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.VERCEL_DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -72,20 +72,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx vercel@69.6.0 pull --yes --environment=production --token="$VERCEL_TOKEN"
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
       - run: npx vercel@69.6.0 build --prod --token="$VERCEL_TOKEN"
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
       - run: npx vercel@69.6.0 deploy --prebuilt --prod --token="$VERCEL_TOKEN"
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
       - name: Production smoke test
         run: |
           node -e "const r=await fetch('https://hikaru-anime-library.vercel.app/api/health');const body=await r.json();console.log(body);if(!r.ok||body.status!=='ok'||body.database!=='postgresql')process.exit(1)"

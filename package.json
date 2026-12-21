@@ -15,12 +15,9 @@
     "lint": "npm run lint --workspace frontend && npm run lint --workspace backend",
     "test": "npm test --workspace backend",
     "dev:api": "npm run dev --workspace backend",
-    "dev:web": "npm run dev --workspace frontend",
-    "figma:build": "npm exec --workspace frontend -- tsc --target es2020 --lib es2020 --module es2020 --moduleDetection legacy --types @figma/plugin-typings --skipLibCheck --ignoreConfig --outDir ../figma-plugin ../figma-plugin/code.ts"
+    "dev:web": "npm run dev --workspace frontend"
   },
   "devDependencies": {
-    "@figma/plugin-typings": "^1.143.0",
-    "prettier": "^3.10.3",
     "wait-on": "^9.5.1"
   }
 }

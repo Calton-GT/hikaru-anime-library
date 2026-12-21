@@ -1,4 +1,5 @@
 const {test,expect}=require('@playwright/test');
+require('node:fs').mkdirSync('reports',{recursive:true});
 test('complete private library workflow',async({page})=>{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('/login');await page.getByRole('button',{name:'Нет аккаунта? Зарегистрироваться'}).click();
@@ -11,5 +12,5 @@ test('complete private library workflow',async({page})=>{
 test('catalog loading error and empty states',async({page})=>{
  await page.route('**/api/anime?**',async route=>{await new Promise(r=>setTimeout(r,500));await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({items:[],hasMore:false})})});await page.goto('/catalog');await expect(page.getByText('Загружаем данные…').first()).toBeVisible();await expect(page.getByText('Ничего не нашли')).toBeVisible();await page.unroute('**/api/anime?**');await page.route('**/api/anime?**',route=>route.fulfill({status:503,contentType:'application/json',body:JSON.stringify({error:'Тестовая ошибка сервера'})}));await page.reload();await expect(page.getByText('Не удалось загрузить раздел')).toBeVisible();await expect(page.getByRole('button',{name:'Повторить',exact:true})).toBeVisible();
 });
-test('mobile layout has no horizontal overflow',async({page})=>{await page.setViewportSize({width:390,height:844});await page.goto('/');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);await page.screenshot({path:'docs/evidence/mobile-home.png',fullPage:true})});
+test('mobile layout has no horizontal overflow',async({page})=>{await page.setViewportSize({width:390,height:844});await page.goto('/');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);await page.screenshot({path:'reports/mobile-home.png',fullPage:true})});
 

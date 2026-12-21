@@ -1,4 +1,0 @@
-run,measuredAt,url,initialJsResourceBytes,initialJsTransferBytes,FCP_ms,LCP_ms,performance
-1,2026-12-20T16:24:14.621Z,https://hikaru-anime-library.vercel.app/,276132,90037,973.873,973.873,0.95
-2,2026-12-20T16:24:23.072Z,https://hikaru-anime-library.vercel.app/,276132,90037,965.449,965.449,0.97
-3,2026-12-20T16:24:31.785Z,https://hikaru-anime-library.vercel.app/,276132,90038,930,930,0.98
