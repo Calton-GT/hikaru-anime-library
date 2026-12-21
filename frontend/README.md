@@ -21,4 +21,4 @@ npm run dev:web
 - `src/styles.css` — оформление и адаптивная сетка.
 
 Проверки: `npm run lint`, `npm run build`; браузерные сценарии — `*.spec.cjs`.
-Полная инструкция, Docker и условия публикации находятся в корневом README и `docs/RUN-DEPLOY.md`.
+Полная инструкция, Docker и условия публикации находятся в корневом README.
